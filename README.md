@@ -21,13 +21,28 @@
 
 ## 安装方式
 
-建议在仓库根目录创建虚拟环境后再安装依赖：
+推荐直接用 Miniconda / Conda 管理环境：
+
+```powershell
+conda env create -f environment.yml
+conda activate srp-pybullet
+```
+
+如果你想把当前环境再次保存下来，可以使用：
+
+```powershell
+conda env export --from-history > environment.yml
+```
+
+如果你仍然更想用 `pip` / `venv`，也可以：
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
+
+当前 `main.py` 会直接使用你已经激活的 Python 解释器，不会再强制跳转到项目内的 `.venv`。
 
 
 ## 常用参数

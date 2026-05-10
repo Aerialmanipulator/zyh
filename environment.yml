@@ -1,0 +1,9 @@
+name: srp-pybullet
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pip
+  - pip:
+      - pybullet>=3.2.6

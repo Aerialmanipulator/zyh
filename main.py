@@ -1,45 +1,17 @@
 from __future__ import annotations
 
 import argparse
-import os
-import subprocess
-import sys
 import time
 from enum import Enum, auto
-from pathlib import Path
 
-
-def ensure_project_venv() -> None:
-    project_root = Path(__file__).resolve().parent
-    venv_python = project_root / ".venv" / "Scripts" / "python.exe"
-    already_reexecuted = os.environ.get("SRP_PROJECT_VENV_ACTIVE") == "1"
-
-    if already_reexecuted or not venv_python.exists():
-        return
-
-    if Path(sys.executable).resolve() == venv_python.resolve():
-        return
-
-    env = os.environ.copy()
-    env["SRP_PROJECT_VENV_ACTIVE"] = "1"
-    print(f"Switching to project virtual environment: {venv_python}", flush=True)
-    completed = subprocess.run(
-        [str(venv_python), str(Path(__file__).resolve()), *sys.argv[1:]],
-        env=env,
-        check=False,
-    )
-    raise SystemExit(completed.returncode)
-
-
-ensure_project_venv()
- 
 try:
     import numpy as np
     import pybullet as p
     import pybullet_data
 except ImportError as exc:
     raise SystemExit(
-        "Missing required dependencies. Install them with `python -m pip install -r requirements.txt`."
+        "Missing required dependencies. Install them with `conda env create -f environment.yml` "
+        "or `python -m pip install -r requirements.txt`."
     ) from exc
 
 from arm_controller import ArmController
